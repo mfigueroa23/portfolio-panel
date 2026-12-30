@@ -24,5 +24,5 @@ Please **do not** open a public issue for security problems. Instead, email [mar
 
 **Out of scope:**
 - The API and the web (see the [`api`](../api/SECURITY.md) and [`web`](../web) projects' policies)
-- Third-party services the panel depends on (e.g. Google sign-in, Vercel)
+- Third-party services the panel depends on (e.g. Google sign-in, Cloudflare)
 - Denial-of-service or high-volume testing

@@ -26,7 +26,7 @@ Admin panel of [marco.figueroa-sanchez.com](https://marco.figueroa-sanchez.com),
 | Sign-in | Google Identity Services |
 | Testing | Vitest, Testing Library |
 | Code quality | ESLint, SonarQube Cloud |
-| Delivery | Vercel, with Docker and Kubernetes as the fallback |
+| Delivery | Docker, GitHub Actions, Kubernetes |
 
 ## Architecture
 ```mermaid
@@ -86,10 +86,9 @@ Both are fixed at build time. To sign in locally, add `http://localhost:3001` to
 ## Testing and CI/CD
 - **Testing**, on every pull request: lint, unit and component tests, and build.
 - **Security**, on pull requests and daily: CodeQL, SonarQube Cloud, OSV-Scanner, Dependency Review and Docker Scout. Critical and high findings fail the build.
-- **Release**, on every push to `main`: builds the `amd64` and `arm64` image, scans it, tags it with the `package.json` version and deploys it to the Kubernetes fallback by digest.
-- **Vercel** deploys `main` to production.
+- **Release**, on every push to `main`: builds the `amd64` and `arm64` image, scans it, tags it with the `package.json` version and deploys it to Kubernetes by digest.
 
-The full setup, including Google sign-in and the DNS failover, is in [Deployment](docs/deployment.md).
+The full setup, including Google sign-in and the cluster resources, is in [Deployment](docs/deployment.md).
 
 ## Security
 Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
